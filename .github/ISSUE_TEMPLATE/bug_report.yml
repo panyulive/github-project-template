@@ -1,0 +1,95 @@
+name: バグ報告
+description: バグや不具合を報告する
+title: "[BUG] "
+labels: ["bug", "要調査"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        バグ報告にご協力いただきありがとうございます。
+        以下の情報を提供していただくことで、問題の解決が早くなります。
+
+  - type: textarea
+    id: description
+    attributes:
+      label: バグの説明
+      description: 発生している問題について詳しく説明してください
+      placeholder: どのような問題が発生していますか？
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: バグを再現するための手順を記載してください
+      placeholder: |
+        1. '...'に移動
+        2. '...'をクリック
+        3. '...'まで下にスクロール
+        4. エラーを確認
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待される動作
+      description: 本来どのように動作すべきか説明してください
+      placeholder: どのような動作を期待していましたか？
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の動作
+      description: 実際にどのように動作したか説明してください
+      placeholder: 実際にはどのように動作しましたか？
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 重要度
+      description: このバグの重要度を選択してください
+      options:
+        - 低（軽微な問題）
+        - 中（機能に支障）
+        - 高（重大な問題）
+        - 緊急（サービス停止）
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 環境情報
+      description: バグが発生した環境について教えてください
+      placeholder: |
+        - OS: [例: macOS 14.0]
+        - ブラウザ: [例: Chrome 120]
+        - デバイス: [例: iPhone 15 Pro]
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: スクリーンショット
+      description: 必要に応じてスクリーンショットを添付してください
+      placeholder: スクリーンショットをここにドラッグ&ドロップ
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: 追加情報
+      description: その他、問題の解決に役立つ情報があれば記載してください
+      placeholder: エラーメッセージ、ログ、関連するIssueなど
+    validations:
+      required: false

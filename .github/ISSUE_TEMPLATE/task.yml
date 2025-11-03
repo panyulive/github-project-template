@@ -1,0 +1,108 @@
+name: タスク
+description: 開発タスクや作業項目を作成
+title: "[TASK] "
+labels: ["task"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        開発タスクを管理するためのテンプレートです。
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: タスクの目的
+      description: このタスクで達成したいことを説明してください
+      placeholder: 〜を実装/改善/修正する
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 詳細説明
+      description: タスクの詳細な内容を記載してください
+      placeholder: |
+        - 実装する機能の概要
+        - 変更する箇所
+        - 注意点など
+    validations:
+      required: true
+
+  - type: textarea
+    id: checklist
+    attributes:
+      label: チェックリスト
+      description: タスクを完了するために必要な作業項目をリストアップしてください
+      placeholder: |
+        - [ ] データベースマイグレーション作成
+        - [ ] モデル実装
+        - [ ] コントローラー実装
+        - [ ] ビュー作成
+        - [ ] テスト作成
+        - [ ] ドキュメント更新
+    validations:
+      required: true
+
+  - type: dropdown
+    id: task_type
+    attributes:
+      label: タスクタイプ
+      description: タスクの種類を選択してください
+      options:
+        - 新規実装
+        - 既存機能改善
+        - リファクタリング
+        - バグ修正
+        - テスト追加
+        - ドキュメント更新
+        - 環境設定
+        - その他
+    validations:
+      required: true
+
+  - type: dropdown
+    id: estimated_time
+    attributes:
+      label: 見積もり時間
+      description: このタスクにかかる想定時間を選択してください
+      options:
+        - 30分以内
+        - 1-2時間
+        - 半日
+        - 1日
+        - 2-3日
+        - 1週間以上
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依存関係
+      description: このタスクを開始する前に完了している必要がある他のIssueやタスクはありますか？
+      placeholder: "#123 が完了後に着手可能"
+    validations:
+      required: false
+
+  - type: textarea
+    id: affected_files
+    attributes:
+      label: 影響を受けるファイル
+      description: 変更が予想されるファイルやディレクトリを記載してください
+      placeholder: |
+        - app/models/mono.rb
+        - app/controllers/monos_controller.rb
+        - app/views/monos/
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 備考
+      description: その他、参考になる情報があれば記載してください
+    validations:
+      required: false
